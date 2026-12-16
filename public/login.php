@@ -55,10 +55,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ];
 
                 if ($utilisateur['role'] === 'administrateur') {
-                    header('Location: admin.php');
-                } else {
-                    header('Location: index.php');
-                }
+    header('Location: admin.php');
+} elseif ($utilisateur['role'] === 'proprietaire') {
+    header('Location: proprietaire/index.php');
+} elseif ($utilisateur['role'] === 'agent') {
+    header('Location: agent/index.php');
+} else {
+    header('Location: index.php');
+}
+
+exit;
 
                 exit;
 
