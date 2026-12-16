@@ -1,46 +1,40 @@
 <?php
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../src/auth.php';
 
-require_once __DIR__ . '/../src/bootstrap.php';
+exiger_role('administrateur');
 
-// Récupérer toutes les pharmacies
-$pharmacies = Pharmacie::rechercher();
-
-// Préparer le téléchargement
-header('Content-Type: text/csv; charset=utf-8');
-header('Content-Disposition: attachment; filename="pharmacies_diamniadio.csv"');
-
-// Ouvrir le fichier de sortie
-$fichier = fopen('php://output', 'w');
-
-// Ajouter le BOM pour afficher correctement les accents dans Excel
-fwrite($fichier, "\xEF\xBB\xBF");
-
-// Ajouter les en-têtes
-fputcsv(
-    $fichier,
-    ['ID', 'Nom', 'Adresse', 'Téléphone', 'Propriétaire'],
-    ';',
-    '"',
-    ''
+$stmt = $pdo->query(
+    'SELECT g.id, p.nom AS pharmacie, p.quartier, p.telephone, g.date_debut, g.date_fin, g.statut, u.nom AS cree_par, g.cree_le
+     FROM gardes g
+     JOIN pharmacies p ON p.id = g.pharmacie_id
+     LEFT JOIN utilisateurs u ON u.id = g.cree_par
+     ORDER BY g.date_debut DESC'
 );
+$gardes = $stmt->fetchAll();
 
-// Ajouter les données
-foreach ($pharmacies as $pharmacie) {
+header('Content-Type: text/csv; charset=utf-8');
+header('Content-Disposition: attachment; filename="historique_gardes_' . date('Y-m-d') . '.csv"');
 
-    fputcsv(
-        $fichier,
-        [
-            $pharmacie['id'],
-            $pharmacie['nom'],
-            $pharmacie['adresse'],
-            $pharmacie['telephone'],
-            $pharmacie['proprietaire']
-        ],
-        ';',
-        '"',
-        ''
-    );
+$output = fopen('php://output', 'w');
+// BOM UTF-8 pour Excel
+fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+fputcsv($output, ['ID', 'Pharmacie', 'Quartier', 'Téléphone', 'Date début', 'Date fin', 'Statut', 'Publiée par', 'Créée le'], ';');
+
+foreach ($gardes as $g) {
+    fputcsv($output, [
+        $g['id'],
+        $g['pharmacie'],
+        $g['quartier'],
+        $g['telephone'],
+        $g['date_debut'],
+        $g['date_fin'],
+        $g['statut'],
+        $g['cree_par'] ?? '',
+        $g['cree_le'],
+    ], ';');
 }
 
-fclose($fichier);
+fclose($output);
 exit;
