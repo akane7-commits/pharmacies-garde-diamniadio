@@ -117,9 +117,7 @@ $nombrePharmacies = count($pharmacies);
         <!-- Bouton de téléchargement -->
         <div class="text-center mb-4">
 
-            <a href="export.php" class="btn btn-outline-success">
-                Télécharger la liste (CSV)
-            </a>
+          <a href="export_pharmacies.php">Exporter en CSV</a>
 
         </div>
 
