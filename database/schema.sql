@@ -20,6 +20,10 @@ CREATE TABLE IF NOT EXISTS pharmacies (
     cree_le TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Lien optionnel vers la pharmacie pour les utilisateurs de rôle 'agent'
+ALTER TABLE utilisateurs
+    ADD COLUMN IF NOT EXISTS pharmacie_id INTEGER REFERENCES pharmacies(id) ON DELETE SET NULL;
+
 CREATE TABLE IF NOT EXISTS categories (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(100) NOT NULL UNIQUE,
