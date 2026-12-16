@@ -1,4 +1,5 @@
 <?php
+<<<<<<< HEAD
 require_once __DIR__ . '/../src/auth.php';
 
 $_SESSION = [];
@@ -16,5 +17,17 @@ if (ini_get('session.use_cookies')) {
 }
 session_destroy();
 
+=======
+
+session_start();
+
+// Supprimer les variables de session
+$_SESSION = [];
+
+// Détruire la session
+session_destroy();
+
+// Rediriger vers la connexion
+>>>>>>> origin/main
 header('Location: login.php');
 exit;

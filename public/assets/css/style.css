@@ -409,3 +409,156 @@ body {
     }
 
 }
+
+/* AMELIORATION AFFICHAGE MOBILE */
+
+@media screen and (max-width: 768px) {
+
+    .pharmacies-hero {
+        padding: 60px 15px;
+    }
+
+    .pharmacies-hero h1 {
+        font-size: 30px;
+    }
+
+    .pharmacies-hero p {
+        font-size: 15px;
+    }
+
+    .pharmacies-section {
+        padding: 45px 15px;
+    }
+
+    .search-form {
+        width: 100%;
+    }
+
+    .search-form .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-form input,
+    .search-form button,
+    .search-form a {
+        width: 100%;
+        border-radius: 6px !important;
+    }
+
+    .pharmacie-card {
+        padding: 20px;
+    }
+
+    .pharmacie-details h3 {
+        font-size: 20px;
+    }
+
+    .results-info {
+        text-align: center;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    .pharmacies-hero h1 {
+        font-size: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+}
+
+/* AMELIORATION DES CARTES DE SERVICES */
+
+.service-card {
+    background: #ffffff;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.service-icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    color: #075b4d;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #666666;
+    line-height: 1.7;
+}
+
+/* AMELIORATION DU PIED DE PAGE */
+
+.site-footer {
+    background: #075b4d;
+    color: #ffffff;
+    padding: 35px 0;
+}
+
+.site-footer h4 {
+    color: #ffffff;
+}
+
+.site-footer p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.site-footer a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE ACCUEIL */
+
+@media screen and (max-width: 768px) {
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .service-card {
+        padding: 25px 20px;
+    }
+
+}
