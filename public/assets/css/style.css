@@ -1,0 +1,411 @@
+:root {
+    --primary: #087f68;
+    --primary-dark: #075b4d;
+    --light-bg: #f4f8f7;
+    --dark: #193b35;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: white;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: var(--primary-dark);
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    color: white;
+}
+
+.navbar-brand span {
+    color: #9be5c7;
+}
+
+.nav-link {
+    color: white !important;
+    margin: 0 10px;
+}
+
+.nav-link:hover {
+    color: #9be5c7 !important;
+}
+
+.connexion-btn {
+    border-radius: 25px;
+    padding: 9px 22px;
+}
+
+/* ACCUEIL */
+
+.hero {
+    background: linear-gradient(120deg, #075b4d, #0b9477);
+    color: white;
+    padding: 100px 0;
+}
+
+.badge-custom {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #9be5c7;
+}
+
+.hero-description {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e5f5ef;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.hero-icon {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 45px 25px;
+    border-radius: 25px;
+}
+
+.medical-symbol {
+    font-size: 100px;
+    color: #9be5c7;
+    margin-bottom: 15px;
+}
+
+.hero-icon h3 {
+    font-size: 23px;
+}
+
+.hero-icon p {
+    color: #e5f5ef;
+    margin-top: 10px;
+}
+
+/* TITRES DES SECTIONS */
+
+.garde-section,
+.services-section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--dark);
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+/* PHARMACIE DE GARDE */
+
+.garde-section {
+    background: var(--light-bg);
+}
+
+.garde-card {
+    background: white;
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 18px;
+    border-left: 6px solid var(--primary);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+.garde-status {
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #20b879;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.garde-card h3 {
+    font-size: 28px;
+    color: var(--dark);
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.garde-info p {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.garde-card .btn {
+    margin-top: 15px;
+}
+
+.no-garde {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 15px;
+    max-width: 750px;
+    margin: auto;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+.no-garde h4 {
+    color: var(--primary-dark);
+}
+
+/* SERVICES */
+
+.service-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+}
+
+.service-icon {
+    font-size: 45px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    color: var(--dark);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--primary-dark);
+    color: white;
+    padding: 45px 0 25px;
+}
+
+.footer h4 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: #d4e9e2;
+}
+
+.footer-line {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 25px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .garde-section,
+    .services-section {
+        padding: 55px 0;
+    }
+
+    .garde-card {
+        padding: 25px 20px;
+    }
+
+    .garde-card h3 {
+        font-size: 23px;
+    }
+}
+/* PAGE DES PHARMACIES */
+
+.pharmacies-hero {
+    background: linear-gradient(120deg, #075b4d, #0b9477);
+    color: white;
+    padding: 75px 0;
+}
+
+.pharmacies-hero h1 {
+    font-size: 42px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.pharmacies-hero p {
+    color: #e5f5ef;
+    font-size: 17px;
+}
+
+.pharmacies-section {
+    padding: 75px 0;
+    background: #f4f8f7;
+}
+
+.search-form {
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.search-form .form-control {
+    padding: 14px;
+    border-radius: 8px 0 0 8px;
+}
+
+.search-form .btn {
+    padding: 14px 25px;
+}
+
+.results-info {
+    margin-bottom: 25px;
+    color: #65716e;
+}
+
+.pharmacie-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    height: 100%;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.pharmacie-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+}
+
+.pharmacie-icon {
+    background: #e2f3ed;
+    color: #087f68;
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.pharmacie-card h4 {
+    color: #193b35;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.pharmacie-details p {
+    color: #68736f;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.pharmacie-details strong {
+    color: #193b35;
+}
+
+@media (max-width: 576px) {
+
+    .pharmacies-hero {
+        padding: 55px 0;
+    }
+
+    .pharmacies-hero h1 {
+        font-size: 32px;
+    }
+
+    .pharmacies-section {
+        padding: 50px 0;
+    }
+
+    .search-form .btn {
+        padding: 12px;
+    }
+
+}
