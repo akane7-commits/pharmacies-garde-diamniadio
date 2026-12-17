@@ -1,0 +1,19 @@
+@startuml
+
+actor Utilisateur
+participant "Page de connexion" as Page
+database "Base de données" as BD
+
+Utilisateur -> Page : Saisir email et mot de passe
+Page -> BD : Rechercher l'utilisateur par email
+BD --> Page : Retourner les informations
+Page -> Page : Vérifier le mot de passe
+
+alt Identifiants corrects
+    Page -> Page : Créer la session
+    Page --> Utilisateur : Rediriger selon le rôle
+else Identifiants incorrects
+    Page --> Utilisateur : Afficher un message d'erreur
+end
+
+@enduml

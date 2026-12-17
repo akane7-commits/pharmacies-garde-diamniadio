@@ -1,0 +1,16 @@
+@startuml
+
+actor Administrateur
+participant "Page d'administration" as Page
+participant "Classe Garde" as Garde
+database "Base de données" as BD
+
+Administrateur -> Page : Remplir le formulaire de garde
+Page -> Page : Vérifier les informations
+Page -> Garde : publierGarde(informations)
+Garde -> BD : Enregistrer la garde
+BD --> Garde : Confirmation
+Garde --> Page : Retourner le résultat
+Page --> Administrateur : Afficher un message de confirmation
+
+@enduml

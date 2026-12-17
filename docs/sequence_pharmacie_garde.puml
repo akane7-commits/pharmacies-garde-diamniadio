@@ -1,0 +1,14 @@
+@startuml
+actor Visiteur
+participant "Page d'accueil" as Page
+participant "Classe Garde" as Garde
+database "Base de données" as BD
+
+Visiteur -> Page : Consulter la pharmacie de garde
+Page -> Garde : semaineCourante()
+Garde -> BD : Rechercher la garde actuelle
+BD --> Garde : Informations de la pharmacie
+Garde --> Page : Retourner les informations
+Page --> Visiteur : Afficher la pharmacie de garde
+
+@enduml

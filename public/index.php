@@ -1,9 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/bootstrap.php';
 
-exiger_role('proprietaire');
-
-$utilisateur = $_SESSION['utilisateur'];
+$garde = Garde::semaineCourante();
 ?>
 
 <!DOCTYPE html>
@@ -11,7 +9,7 @@ $utilisateur = $_SESSION['utilisateur'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espace propriétaire - PharmaGarde</title>
+    <title>Accueil - PharmaGarde Diamniadio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
@@ -19,44 +17,75 @@ $utilisateur = $_SESSION['utilisateur'];
 
 <nav class="navbar navbar-dark bg-success">
     <div class="container">
-        <a class="navbar-brand" href="index.php">PharmaGarde</a>
-        <a href="../logout.php" class="btn btn-outline-light">Déconnexion</a>
+        <a class="navbar-brand fw-bold" href="index.php">PharmaGarde</a>
+
+        <div>
+            <a href="pharmacies.php" class="btn btn-outline-light me-2">
+                Nos pharmacies
+            </a>
+            <a href="login.php" class="btn btn-light">
+                Connexion
+            </a>
+        </div>
     </div>
 </nav>
 
-<div class="container mt-5">
+<main class="container py-5">
 
-    <h2>Bienvenue, <?= htmlspecialchars($utilisateur['nom']) ?> !</h2>
-    <p class="text-muted">Bienvenue dans votre espace propriétaire.</p>
+    <div class="text-center mb-5">
+        <h1>Bienvenue sur PharmaGarde</h1>
+        <p class="text-muted">
+            Retrouvez les pharmacies de Diamniadio et consultez les pharmacies de garde.
+        </p>
 
-    <div class="row mt-4">
-
-        <div class="col-md-6 mb-3">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h5>Gestion des médicaments</h5>
-                    <p>Ajoutez des médicaments à votre pharmacie.</p>
-                    <a href="/proprietaire/ajouter_medicament.php" class="btn btn-success">
-                        Ajouter un médicament
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 mb-3">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h5>Gestion du stock</h5>
-                    <p>Consultez les médicaments disponibles dans votre pharmacie.</p>
-                    <a href="/proprietaire/stock.php" class="btn btn-primary">
-                        Consulter le stock
-                    </a>
-                </div>
-            </div>
-        </div>
-
+        <a href="pharmacies.php" class="btn btn-success">
+            Consulter les pharmacies
+        </a>
     </div>
-</div>
+
+    <div class="card shadow-sm mx-auto" style="max-width: 650px;">
+        <div class="card-body text-center p-4">
+
+            <h3 class="mb-3">Pharmacie de garde actuelle</h3>
+
+            <?php if ($garde): ?>
+
+                <h4 class="text-success">
+                    <?= htmlspecialchars($garde['nom']) ?>
+                </h4>
+
+                <p>
+                    Adresse :
+                    <?= htmlspecialchars($garde['adresse']) ?>
+                </p>
+
+                <p>
+                    Téléphone :
+                    <?= htmlspecialchars($garde['telephone']) ?>
+                </p>
+
+                <p>
+                    Du <?= htmlspecialchars($garde['date_debut']) ?>
+                    au <?= htmlspecialchars($garde['date_fin']) ?>
+                </p>
+
+            <?php else: ?>
+
+                <p class="text-muted">
+                    Aucune pharmacie de garde n'est actuellement publiée.
+                </p>
+
+            <?php endif; ?>
+
+        </div>
+    </div>
+
+</main>
+
+<footer class="text-center py-4 text-muted">
+    &copy; <?= date('Y') ?> PharmaGarde Diamniadio.
+    Tous droits réservés.
+</footer>
 
 </body>
 </html>
