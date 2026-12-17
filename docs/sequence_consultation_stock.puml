@@ -1,0 +1,19 @@
+@startuml
+
+actor Proprietaire
+participant "Page de gestion du stock" as Page
+database "Base de données" as BD
+
+Proprietaire -> Page : Ouvrir la page du stock
+Page -> BD : Rechercher les médicaments de la pharmacie
+BD --> Page : Retourner la liste des médicaments
+Page --> Proprietaire : Afficher le stock
+
+opt Filtrer par catégorie
+    Proprietaire -> Page : Choisir une catégorie
+    Page -> BD : Rechercher les médicaments de cette catégorie
+    BD --> Page : Retourner les résultats
+    Page --> Proprietaire : Afficher le stock filtré
+end
+
+@enduml

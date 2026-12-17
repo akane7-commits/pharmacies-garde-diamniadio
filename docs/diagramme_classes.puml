@@ -1,0 +1,72 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class Utilisateur {
+    - id : int
+    - nom : String
+    - email : String
+    - mot_de_passe : String
+    - role : String
+    + seConnecter() : boolean
+    + seDeconnecter() : void
+}
+
+class Pharmacie {
+    - id : int
+    - nom : String
+    - adresse : String
+    - quartier : String
+    - telephone : String
+    + ajouter() : void
+    + modifier() : void
+    + rechercher() : Pharmacie
+}
+
+class Categorie {
+    - id : int
+    - nom : String
+    - description : String
+    + ajouter() : void
+    + lister() : List
+}
+
+class Medicament {
+    - id : int
+    - nom : String
+    - description : String
+    - prix : decimal
+    + ajouter() : void
+    + modifier() : void
+}
+
+class Stock {
+    - id : int
+    - quantite : int
+    - mis_a_jour_le : Date
+    + ajouterQuantite() : void
+    + consulterStock() : List
+    + filtrerParCategorie() : List
+}
+
+class Garde {
+    - id : int
+    - date_debut : Date
+    - date_fin : Date
+    - statut : String
+    + publier() : void
+    + consulterGarde() : Garde
+    + modifierStatut() : void
+}
+
+Utilisateur "1" -- "0..*" Pharmacie : possède
+Categorie "1" -- "0..*" Medicament : classe
+Pharmacie "1" -- "0..*" Stock : contient
+Medicament "1" -- "0..*" Stock : concerne
+Pharmacie "1" -- "0..*" Garde : assure
+Utilisateur "1" -- "0..*" Garde : publie
+
+@enduml

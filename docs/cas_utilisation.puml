@@ -1,0 +1,60 @@
+@startuml
+left to right direction
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+actor Visiteur
+actor Administrateur
+actor Proprietaire
+actor Agent
+
+rectangle "PharmaGarde" {
+
+  package "Espace public" {
+    usecase "Consulter les pharmacies" as UC1
+    usecase "Rechercher une pharmacie" as UC2
+    usecase "Consulter la pharmacie de garde" as UC3
+  }
+
+  package "Administration" {
+    usecase "Se connecter" as UC4
+    usecase "Ajouter une pharmacie" as UC5
+    usecase "Publier une pharmacie de garde" as UC6
+    usecase "Exporter les pharmacies" as UC7
+    usecase "Exporter l'historique des gardes" as UC8
+  }
+
+  package "Gestion du stock" {
+    usecase "Ajouter un médicament" as UC9
+    usecase "Consulter le stock" as UC10
+    usecase "Filtrer le stock par catégorie" as UC11
+    usecase "Exporter le stock" as UC12
+  }
+}
+
+Visiteur -- UC1
+Visiteur -- UC2
+Visiteur -- UC3
+
+Administrateur -- UC4
+Administrateur -- UC5
+Administrateur -- UC6
+Administrateur -- UC7
+Administrateur -- UC8
+
+Proprietaire -- UC4
+Proprietaire -- UC9
+Proprietaire -- UC10
+Proprietaire -- UC11
+Proprietaire -- UC12
+
+Agent -- UC4
+Agent -- UC3
+Agent -- UC10
+Agent -- UC11
+Agent -- UC12
+
+@enduml

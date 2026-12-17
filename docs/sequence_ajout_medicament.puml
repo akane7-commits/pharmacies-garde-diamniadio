@@ -1,0 +1,15 @@
+@startuml
+
+actor Proprietaire
+participant "Page de gestion du stock" as Page
+database "Base de données" as BD
+
+Proprietaire -> Page : Remplir le formulaire du médicament
+Page -> Page : Vérifier les informations
+Page -> BD : Enregistrer le médicament
+BD --> Page : Retourner l'identifiant du médicament
+Page -> BD : Enregistrer la quantité dans le stock
+BD --> Page : Confirmation
+Page --> Proprietaire : Afficher un message de confirmation
+
+@enduml

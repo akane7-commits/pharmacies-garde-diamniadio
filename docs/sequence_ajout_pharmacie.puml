@@ -1,0 +1,16 @@
+@startuml
+
+actor Administrateur
+participant "Page d'administration" as Page
+participant "Classe Pharmacie" as Pharmacie
+database "Base de données" as BD
+
+Administrateur -> Page : Remplir le formulaire
+Page -> Page : Vérifier les informations
+Page -> Pharmacie : ajouterPharmacie(informations)
+Pharmacie -> BD : Enregistrer la pharmacie
+BD --> Pharmacie : Confirmation
+Pharmacie --> Page : Retourner le résultat
+Page --> Administrateur : Afficher un message de confirmation
+
+@enduml
